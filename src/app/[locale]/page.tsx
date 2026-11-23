@@ -16,7 +16,9 @@ import Testimonials from "@/components/home/Testimonials/Testimonials";
 import Templates from "@/components/home/Templates/Templates";
 import TelIcon from "@/components/icons/TelIcon";
 import { testimonials } from "@/data/testimonials";
+import { BASE_URL } from "@/lib/constants";
 import "./Home.scss";
+import socialsData from "@/data/socialsData";
 
 const sliderImgData = [
 	[
@@ -102,44 +104,71 @@ const averageRating =
 	testimonials.reduce((sum, review) => sum + review.rating, 0) /
 	testimonials.length;
 
-const organizationSchema = {
-	"@context": "https://schema.org",
-	"@type": "Organization",
-	name: "pixel flower",
-
-	aggregateRating: {
-		"@type": "AggregateRating",
-		ratingValue: averageRating.toFixed(1),
-		bestRating: 5,
-		worstRating: 1,
-		reviewCount: testimonials.length,
-	},
-
-	review: testimonials.map((review) => ({
-		"@type": "Review",
-		author: {
-			"@type": "Person",
-			name: review.client,
-		},
-		reviewBody: review.label,
-		reviewRating: {
-			"@type": "Rating",
-			ratingValue: review.rating,
-			bestRating: 5,
-			worstRating: 1,
-		},
-	})),
-};
-
-export default async function Home() {
+export default async function Home({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}) {
+	const { locale } = await params;
 	const t = await getTranslations();
+
+	// TODO: learn this
+	const jsonLd = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "Organization",
+				"@id": `${BASE_URL}/#organization`,
+				name: "pixel flower",
+				url: BASE_URL,
+				logo: `${BASE_URL}/logo/pixel-flower-logo.svg`,
+				telephone: "+420722001016",
+				sameAs: socialsData.map((social) => social.socialUrl),
+			},
+			{
+				"@type": "WebSite",
+				"@id": `${BASE_URL}/#website`,
+				url: BASE_URL,
+				name: "pixel flower",
+				inLanguage: locale,
+				publisher: { "@id": `${BASE_URL}/#organization` },
+			},
+			{
+				"@type": "Product",
+				"@id": `${BASE_URL}/#invitation`,
+				name: t("home.meta.title"),
+				description: t("home.meta.desc"),
+				image: `${BASE_URL}/hero-img/wedding-1-ss-01-c.png`,
+				brand: { "@id": `${BASE_URL}/#organization` },
+				aggregateRating: {
+					"@type": "AggregateRating",
+					ratingValue: averageRating.toFixed(1),
+					bestRating: 5,
+					worstRating: 1,
+					reviewCount: testimonials.length,
+				},
+				review: testimonials.map((r) => ({
+					"@type": "Review",
+					author: { "@type": "Person", name: r.client },
+					reviewBody: r.label,
+					reviewRating: {
+						"@type": "Rating",
+						ratingValue: r.rating,
+						bestRating: 5,
+						worstRating: 1,
+					},
+				})),
+			},
+		],
+	};
 
 	return (
 		<>
-			{/* TODO: self-closing <script /> */}
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+				}}
 			/>
 			<Header />
 			<Lng />

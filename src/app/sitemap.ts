@@ -5,20 +5,22 @@ import { routing } from "@/i18n/routing";
 const pages = [
 	{
 		path: "",
-		changeFrequency: "weekly",
+		changeFrequency: "yearly",
 		priority: 1,
+		lastModified: "2026-11-23",
 	},
 	{
 		path: "/templates",
-		changeFrequency: "monthly",
+		changeFrequency: "yearly",
 		priority: 0.9,
+		lastModified: "2026-11-23",
 	},
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	return pages.map((page) => ({
 		url: `${BASE_URL}${page.path}`,
-		lastModified: new Date(),
+		lastModified: page.lastModified,
 		changeFrequency: page.changeFrequency,
 		priority: page.priority,
 		alternates: {
