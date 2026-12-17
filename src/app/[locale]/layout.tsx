@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import ScrollToTop from "@/utils/ScrollToTop";
 import { BASE_URL } from "@/lib/constants";
-import LngBanner from "@/components/LngBanner/LngBanner";
 import "@/scss/globals.scss";
 
 const montserratAlternates = Montserrat_Alternates({
@@ -54,10 +53,7 @@ export default async function LocaleLayout({
 }: LocaleLayoutProps) {
 	const { locale } = await params;
 
-	// TODO: ?
-	if (!hasLocale(routing.locales, locale)) {
-		notFound();
-	}
+	if (!hasLocale(routing.locales, locale)) notFound();
 
 	return (
 		<html lang={locale}>
@@ -79,7 +75,6 @@ export default async function LocaleLayout({
 			<body className={montserratAlternates.variable}>
 				<ScrollToTop />
 				<NextIntlClientProvider locale={locale}>
-					<LngBanner />
 					{children}
 					<Footer />
 				</NextIntlClientProvider>
