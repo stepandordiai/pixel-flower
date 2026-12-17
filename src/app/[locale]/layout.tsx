@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import ScrollToTop from "@/utils/ScrollToTop";
 import { BASE_URL } from "@/lib/constants";
+import { Analytics } from "@vercel/analytics/next";
 import "@/scss/globals.scss";
 
 const montserratAlternates = Montserrat_Alternates({
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
 					{children}
 					<Footer />
 				</NextIntlClientProvider>
+				<Analytics />
 			</body>
 		</html>
 	);
