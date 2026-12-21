@@ -1,13 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import socialsData from "@/data/socialsData";
 import contacts from "@/data/contacts";
 import classNames from "classnames";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import "./Header.scss";
 
 const links = [
@@ -22,8 +21,6 @@ const links = [
 ];
 
 const Header = () => {
-	const t = useTranslations();
-
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
 	const toggleMenu = () => setIsMenuOpen((prev) => !prev);
@@ -99,7 +96,7 @@ const Header = () => {
 									className="menu-dd-nav__link"
 									href={link.path}
 								>
-									<span>{t(link.name)}</span>
+									<span>{link.name}</span>
 									<div className="menu-icon-container">
 										<div className="menu-icon-wrapper">
 											{/* TODO: learn this */}
@@ -114,7 +111,7 @@ const Header = () => {
 					</nav>
 					<div style={{ display: "flex", flexDirection: "column", rowGap: 10 }}>
 						<div>
-							<p style={{ fontWeight: 500 }}>{t("menu.messengers")}</p>
+							<p style={{ fontWeight: 500 }}>Месенджери</p>
 							<div className="menu-dd-socials">
 								{contacts.map((social, index) => {
 									const Icon = social.icon;
@@ -132,7 +129,7 @@ const Header = () => {
 							</div>
 						</div>
 						<div>
-							<p style={{ fontWeight: 500 }}>{t("menu.socials")}</p>
+							<p style={{ fontWeight: 500 }}>Соцмережі</p>
 							<div className="menu-dd-socials">
 								{socialsData.map((social, index) => {
 									const Icon = social.icon;

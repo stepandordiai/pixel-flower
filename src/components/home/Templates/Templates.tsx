@@ -1,9 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import templates from "@/data/templates.json";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
-import { Link } from "@/i18n/navigation";
+// import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import styles from "./Templates.module.scss";
 
 // Import Swiper React components
@@ -16,11 +16,9 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 
 export default function Templates() {
-	const t = useTranslations();
-
 	return (
 		<div className={styles["templates"]} id="templates">
-			<h2 className={styles["templates__title"]}>{t("home.templatesTitle")}</h2>
+			<h2 className={styles["templates__title"]}>Трендові запрошення</h2>
 			<div className={styles["templates-grid"]}>
 				<Swiper
 					breakpoints={{
@@ -58,12 +56,10 @@ export default function Templates() {
 										{template.ss ? (
 											<img key={index} src={template.ss} alt="" />
 										) : (
-											<span style={{ fontSize: "1.5rem" }}>
-												{t("templates.comingSoon")}
-											</span>
+											<span style={{ fontSize: "1.5rem" }}>Скоро буде</span>
 										)}
 										<div className={styles["template__link"]}>
-											<span>{t("templates.viewTheTemplate")}</span>
+											<span>Дивитись шаблон</span>
 											<span className={styles["template__link-img-container"]}>
 												<span
 													className={
@@ -85,7 +81,7 @@ export default function Templates() {
 										}}
 									>
 										<p style={{ fontSize: "18px", fontWeight: 500 }}>
-											{t(template.type)}
+											{template.type}
 										</p>
 									</div>
 								</div>
@@ -93,7 +89,7 @@ export default function Templates() {
 						))}
 				</Swiper>
 				<Link className={styles["templates__link"]} href={"/templates"}>
-					<span>{t("home.allTemplates")}</span>
+					<span>Всі шаблони</span>
 					<span className={styles["template__link-img-container"]}>
 						<span className={styles["template__link-img-container-inner"]}>
 							{[...Array(2)].map((_, i) => {

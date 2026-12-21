@@ -29,7 +29,7 @@
 			"/wedding-4/03.jpg",
 			"/wedding-4/04.jpg"
 		],
-		"type": "templates.wedding",
+		"type": "Весілля",
 		"song": "/wedding-4/song.mp3",
 		"ss": "/templates/wedding-4.png",
 		"isFavorite": true
@@ -59,7 +59,7 @@
 		],
 		"envelope_img": "/wedding-three/invitation-c.png",
 		"ogImg": "/wedding-three/og-stepan-and-andriana-c.png",
-		"type": "templates.wedding",
+		"type": "Весілля",
 		"song": "/wedding-three/music.mp3",
 		"ss": "/templates/wedding-3.png",
 		"isFavorite": true
@@ -86,7 +86,7 @@
 				"address_destination_url": "https://maps.app.goo.gl/xDUiPSQqVi3Dmwt46"
 			}
 		],
-		"type": "templates.christening",
+		"type": "Хрестини",
 		"ss": "/templates/christening-3-c.png",
 		"isFavorite": true
 	},
@@ -120,7 +120,7 @@
 			"/wedding-one/04.JPG",
 			"/wedding-one/05.JPG"
 		],
-		"type": "templates.wedding",
+		"type": "Весілля",
 		"ss": "/templates/wedding-1.png"
 	},
 	{
@@ -146,7 +146,7 @@
 			"/wedding-one/04.JPG",
 			"/wedding-one/05.JPG"
 		],
-		"type": "templates.wedding",
+		"type": "Весілля",
 		"song": "/music/LadyGaga.mp3",
 		"ss": "/templates/wedding-2.png",
 		"isFavorite": true
@@ -182,7 +182,7 @@
 			"/christening-girl/girl-2-c.jpg",
 			"/christening-girl/girl-3-c.jpg"
 		],
-		"type": "templates.christening",
+		"type": "Хрестини",
 		"song": "/music/Lullaby.mp3",
 		"ss": "/templates/christening-girl-1.png",
 		"isFavorite": true
@@ -244,7 +244,7 @@
 			"https://images.pexels.com/photos/3692609/pexels-photo-3692609.jpeg",
 			"https://images.pexels.com/photos/1024984/pexels-photo-1024984.jpeg"
 		],
-		"type": "templates.birthday",
+		"type": "День Народження",
 		"song": "/music/LadyGaga.mp3",
 		"ss": "/templates/birthday-girl-1.png"
 	},
@@ -270,7 +270,7 @@
 			"https://i.etsystatic.com/7512782/r/il/68ccbc/4854350831/il_570xN.4854350831_mldo.jpg",
 			"https://www.stephanieparkerphotography.com/wp-content/uploads/2021/01/DSC_7836_WEB-1024x684(pp_w768_h513).jpg"
 		],
-		"type": "templates.birthday",
+		"type": "День Народження",
 		"ss": "/templates/birthday-boy-1.png",
 		"isFavorite": true
 	}

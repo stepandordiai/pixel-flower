@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import Header from "@/components/layout/Header/Header";
 import QA from "@/components/home/QA/QA";
 import Packages from "@/components/home/Packages/Packages";
@@ -8,10 +6,8 @@ import Socials from "@/components/home/Socials/Socials";
 import WhyUs from "@/components/home/WhyUs/WhyUs";
 import HowItWorks from "@/components/home/HowItWorks/HowItWorks";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
-import { Link } from "@/i18n/navigation";
 import ContactUs from "@/components/home/ContactUs/ContactUs";
 import OurFeatures from "@/components/home/OurFeatures/OurFeatures";
-import Lng from "@/components/common/Lng/Lng";
 import Testimonials from "@/components/home/Testimonials/Testimonials";
 import Templates from "@/components/home/Templates/Templates";
 import TelIcon from "@/components/icons/TelIcon";
@@ -19,6 +15,7 @@ import { testimonials } from "@/data/testimonials";
 import { BASE_URL } from "@/lib/constants";
 import "./Home.scss";
 import socialsData from "@/data/socialsData";
+import Link from "next/link";
 
 const sliderImgData = [
 	[
@@ -85,13 +82,13 @@ export async function generateMetadata({
 	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
 	const { locale } = await params;
-	const t = await getTranslations({ locale, namespace: "home.meta" });
 
 	return {
-		title: `${t("title")} - pixel flower`,
-		description: t("desc"),
+		title: `Запрошення на весілля | Сайт-запрошення`,
+		description:
+			"Сучасні онлайн сайти-запрошення для весіль і подій. Індивідуальний дизайн, швидкий запуск і зручність для гостей.",
 		alternates: {
-			canonical: locale === routing.defaultLocale ? "/" : `/${locale}`,
+			canonical: "/",
 			languages: {
 				cs: "/cs",
 				"x-default": "/",
@@ -104,14 +101,7 @@ const averageRating =
 	testimonials.reduce((sum, review) => sum + review.rating, 0) /
 	testimonials.length;
 
-export default async function Home({
-	params,
-}: {
-	params: Promise<{ locale: string }>;
-}) {
-	const { locale } = await params;
-	const t = await getTranslations();
-
+export default async function Home() {
 	// TODO: learn this
 	const jsonLd = {
 		"@context": "https://schema.org",
@@ -130,14 +120,14 @@ export default async function Home({
 				"@id": `${BASE_URL}/#website`,
 				url: BASE_URL,
 				name: "pixel flower",
-				inLanguage: locale,
 				publisher: { "@id": `${BASE_URL}/#organization` },
 			},
 			{
 				"@type": "Product",
 				"@id": `${BASE_URL}/#invitation`,
-				name: t("home.meta.title"),
-				description: t("home.meta.desc"),
+				name: "Запрошення на весілля | Сайт-запрошення",
+				description:
+					"Сучасні онлайн сайти-запрошення для весіль і подій. Індивідуальний дизайн, швидкий запуск і зручність для гостей.",
 				image: `${BASE_URL}/hero-img/wedding-1-ss-01-c.png`,
 				brand: { "@id": `${BASE_URL}/#organization` },
 				aggregateRating: {
@@ -171,7 +161,6 @@ export default async function Home({
 				}}
 			/>
 			<Header />
-			<Lng />
 			<a className="float-tel" href="tel:+420722001016">
 				<TelIcon size={24} />
 			</a>
@@ -214,10 +203,13 @@ export default async function Home({
 						})}
 					</div>
 					<div className="home-top-container">
-						<h1 className="home-top__title">{t("home.title")}</h1>
+						<h1 className="home-top__title">
+							Створюйте особливі спогади з першого кліку. Онлайн-запрошення на
+							ваше свято.
+						</h1>
 						<div className="home-hero__link-container">
 							<Link className="home-top__link" href="/templates">
-								<span>{t("home.chooseATemplate")}</span>
+								<span>Обрати шаблон</span>
 								<div className="home-top-icon-wrapper">
 									<div className="home-top-icon-wrapper-inner">
 										{[...Array(2)].map((_, i) => {
@@ -227,7 +219,7 @@ export default async function Home({
 								</div>
 							</Link>
 							<Link className="home-top__link" href="#packages">
-								<span>{t("home.orderInvitation")}</span>
+								<span>Замовити запрошення</span>
 								<div className="home-top-icon-wrapper">
 									<div className="home-top-icon-wrapper-inner">
 										{[...Array(2)].map((_, i) => {
@@ -242,7 +234,7 @@ export default async function Home({
 				<div className="home-container">
 					<HowItWorks />
 					<Templates />
-					<Packages />
+					{/* <Packages /> */}
 					<WhyUs />
 					<OurFeatures />
 					<Testimonials />

@@ -1,10 +1,6 @@
 import { Montserrat_Alternates } from "next/font/google";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
 import Footer from "@/components/layout/Footer/Footer";
-import { hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
 import ScrollToTop from "@/utils/ScrollToTop";
 import { BASE_URL } from "@/lib/constants";
 import { Analytics } from "@vercel/analytics/next";
@@ -30,7 +26,7 @@ export async function generateMetadata({
 		openGraph: {
 			title: "pixel flower",
 			description: "Студія сайт-запрошень для весіль і подій",
-			url: locale === routing.defaultLocale ? "/" : `/${locale}`,
+			url: "/",
 			type: "website",
 			locale: locale,
 			images: [
@@ -46,19 +42,11 @@ export async function generateMetadata({
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;
-	params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({
-	children,
-	params,
-}: LocaleLayoutProps) {
-	const { locale } = await params;
-
-	if (!hasLocale(routing.locales, locale)) notFound();
-
+export default async function RootLayout({ children }: LocaleLayoutProps) {
 	return (
-		<html lang={locale}>
+		<html>
 			{/* TODO: ? */}
 			<head>
 				<script
@@ -69,17 +57,15 @@ export default async function LocaleLayout({
 							"@type": "OnlineBusiness",
 							name: "pixel flower",
 							description: "Студія сайт-запрошень для весіль і подій",
-							url: `${BASE_URL}/${locale}`,
+							url: BASE_URL,
 						}),
 					}}
 				/>
 			</head>
 			<body className={montserratAlternates.variable}>
 				<ScrollToTop />
-				<NextIntlClientProvider locale={locale}>
-					{children}
-					<Footer />
-				</NextIntlClientProvider>
+				{children}
+				<Footer />
 				<Analytics />
 				<SpeedInsights />
 			</body>

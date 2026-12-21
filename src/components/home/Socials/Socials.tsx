@@ -1,16 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import socialsData from "@/data/socialsData";
 import styles from "./Socials.module.scss";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
 
 const Socials = () => {
-	const t = useTranslations();
-
 	return (
 		<section className={styles["socials"]}>
-			<h2 className={styles["socials__title"]}>{t("followUs")}</h2>
+			<h2 className={styles["socials__title"]}>Слідкуйте за нами!</h2>
 			<div className={styles["socials__container"]}>
 				{socialsData.map((social, i) => {
 					const Icon = social.icon;

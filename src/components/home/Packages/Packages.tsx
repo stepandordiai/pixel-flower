@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import packages from "@/data/packages.json";
 import socialsData from "@/data/socialsData";
 import contacts from "@/data/contacts";
@@ -14,8 +13,6 @@ import "./Packages.scss";
 const mergedData = [...contacts, ...socialsData];
 
 const Packages = () => {
-	const t = useTranslations();
-
 	const [bannerVisible, setBannerVisible] = useState(false);
 	const banner = useRef<HTMLDivElement | null>(null);
 
@@ -42,7 +39,7 @@ const Packages = () => {
 				})}
 			>
 				<div className="contact-banner__conic-bg"></div>
-				<p style={{ fontWeight: 600 }}>{t("packagesAndPricing.contactUs")}</p>
+				<p style={{ fontWeight: 600 }}>Зв'яжіться з нами зручним способом</p>
 				<div className="contact-banner-container">
 					{mergedData.map((el, i) => {
 						const Icon = el.icon;
@@ -66,12 +63,12 @@ const Packages = () => {
 						);
 					})}
 				</div>
-				<p>{t("packagesAndPricing.freeConsultation")}</p>
+				<p>*Безкоштовна консультація</p>
 				<button
 					onClick={() => setBannerVisible(false)}
 					className="contact-banner__btn"
 				>
-					<span>{t("close")}</span>
+					<span>закрити</span>
 					<span className="package__link-img-container">
 						<span className="package__link-img-container-inner">
 							{[...Array(2)].map((_, i) => {
@@ -82,13 +79,13 @@ const Packages = () => {
 				</button>
 			</div>
 			<section className="section" id="packages">
-				<p className="packages__title">{t("packagesAndPricingTitle")}</p>
+				<p className="packages__title">Пакети та Вартість</p>
 				<div className="packages">
 					{packages.map((pack) => {
 						return (
 							<div key={pack.name} className="package">
-								<p className="package__title">{t(pack.name)}</p>
-								<p className="package__price">{t(pack.price)}</p>
+								<p className="package__title">{pack.name}</p>
+								<p className="package__price">{pack.price}</p>
 								<button
 									// TODO: learn this
 									onClick={(e) => {
@@ -97,7 +94,7 @@ const Packages = () => {
 									}}
 									className="package__link"
 								>
-									<span>{t("packagesAndPricing.chooseThisPackage")}</span>
+									<span>Обрати цей пакет</span>
 									<span className="package__link-img-container">
 										<span className="package__link-img-container-inner">
 											{[...Array(2)].map((_, i) => {
@@ -108,7 +105,7 @@ const Packages = () => {
 								</button>
 								<div className="package__info">
 									<p className="package__info-title">
-										{t("packagesAndPricing.optionsTitle")}
+										У вартість пакета входить:
 									</p>
 									<div className="package__info-list">
 										{pack.options.map((option, index) => {
@@ -119,15 +116,13 @@ const Packages = () => {
 													) : (
 														<XIcon size={20} />
 													)}{" "}
-													<span style={{ fontWeight: 500 }}>
-														{t(option.name)}
-													</span>
+													<span style={{ fontWeight: 500 }}>{option.name}</span>
 												</div>
 											);
 										})}
 									</div>
 								</div>
-								<p>{t("packagesAndPricing.freeConsultation")}</p>
+								<p>*Безкоштовна консультація</p>
 							</div>
 						);
 					})}

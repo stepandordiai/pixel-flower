@@ -1,13 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import invitations from "@/data/invitations/wedding-3.json";
 import { notFound, useParams } from "next/navigation";
 import classNames from "classnames";
 import { CSSProperties, useEffect, useState, useRef } from "react";
 import { Cormorant_Infant, Alex_Brush } from "next/font/google";
 import HandIcon from "@/components/icons/HandIcon";
-import { useLocale } from "next-intl";
 import styles from "../../WeddingThree.module.scss";
 
 // Swiper
@@ -80,9 +78,7 @@ function helper(time: number, one: string, two: string, five: string): string {
 }
 
 export default function Wedding3Client() {
-	const t = useTranslations("wedding3");
 	const params = useParams();
-	const locale = useLocale();
 
 	const invitation = invitations.find((i) => i.id === params.id)!;
 
@@ -94,13 +90,10 @@ export default function Wedding3Client() {
 
 	// TODO: learn this
 	const getMonthName = (date: Date) => {
-		const nominative = date.toLocaleDateString(
-			`${locale === "uk" ? "uk-UA" : "cs-CZ"}`,
-			{ month: "long" },
-		);
+		const nominative = date.toLocaleDateString("uk-UA", { month: "long" });
 
 		const genitive = date
-			.toLocaleDateString(`${locale === "uk" ? "uk-UA" : "cs-CZ"}`, {
+			.toLocaleDateString("uk-UA", {
 				day: "numeric",
 				month: "long",
 			})
@@ -303,7 +296,7 @@ export default function Wedding3Client() {
 						[styles["preview-hint--hidden"]]: envelopeClicked,
 					})}
 				>
-					{t("previewHint")}
+					Торкніться конверта, щоб відкрити запрошення.
 				</p>
 			</div>
 			<button onClick={togglePlay} className={styles["wedding-3__music-btn"]}>
@@ -428,19 +421,23 @@ export default function Wedding3Client() {
 					>
 						{guest ? `${guest.name}` : "Дорогі гості"}
 					</p>
-					<p className={`${styles.txt} ${styles.animate}`}>{t("text")}</p>
+					<p className={`${styles.txt} ${styles.animate}`}>
+						З глибокою радістю та трепетом у серці запрошуємо вас розділити з
+						нами один із найважливіших днів нашого життя. День, коли любов стане
+						обіцянкою — щирою, вічною та незмінною.
+					</p>
 					<p style={{ fontSize: "24px" }} className={styles.animate}>
 						{`${date.getDate()} ${genitive.charAt(0).toUpperCase() + genitive.slice(1)} ${date.getFullYear()}`}
 					</p>
 					<div className={`${styles.calendar} ${styles.animate}`}>
 						<div className={styles["calendar-inner"]}>
-							<div>{t("mon")}</div>
-							<div>{t("tue")}</div>
-							<div>{t("wed")}</div>
-							<div>{t("thu")}</div>
-							<div>{t("fri")}</div>
-							<div>{t("sat")}</div>
-							<div>{t("sun")}</div>
+							<div>Пн</div>
+							<div>Вт</div>
+							<div>Ср</div>
+							<div>Чт</div>
+							<div>Пт</div>
+							<div>Сб</div>
+							<div>Нд</div>
 							{days2.map((day, index) => {
 								return (
 									<div
@@ -472,7 +469,10 @@ export default function Wedding3Client() {
 							})}
 						</div>
 					</div>
-					<p className={`${styles.txt} ${styles.animate}`}>{t("text2")}</p>
+					<p className={`${styles.txt} ${styles.animate}`}>
+						Будемо щасливі бачити вас серед тих, хто розділить з нами цю
+						незабутню мить.
+					</p>
 				</section>
 				<section className={styles.section}>
 					<img
@@ -482,14 +482,14 @@ export default function Wedding3Client() {
 						alt=""
 					/>
 					<p className={`${styles["section__title"]} ${styles.animate}`}>
-						{t("addressesTitle")}
+						Адреси святкування
 					</p>
 					<div className={styles.addresses}>
 						{invitation.addresses.map((address, i) => {
 							// TODO: learn this
-							const translated = t.has(address.title)
-								? t(address.title)
-								: address.title;
+							// const translated = t.has(address.title)
+							// 	? t(address.title)
+							// 	: address.title;
 
 							return (
 								<div key={i} className={styles.address}>
@@ -498,7 +498,7 @@ export default function Wedding3Client() {
 										className={styles.animate}
 									>
 										<span className={styles.txt} style={{ fontSize: "2rem" }}>
-											{translated}
+											{address.title}
 										</span>
 										<span style={{ fontSize: "24px" }} className={styles.txt}>
 											{`${address.time} (${invitation.location_time})`}
@@ -575,7 +575,7 @@ export default function Wedding3Client() {
 										href={address.address_destination_url}
 										target="_blank"
 									>
-										{t("getDirection")}
+										Отримати маршрут
 									</a>
 								</div>
 							);
@@ -590,7 +590,7 @@ export default function Wedding3Client() {
 						alt=""
 					/>
 					<p className={`${styles["section__title"]} ${styles.animate}`}>
-						{t("countdownTitle")}
+						До нашого весілля залишилось
 					</p>
 					<div className={styles.countdown} id="date">
 						<div className="animated-element">
@@ -605,7 +605,7 @@ export default function Wedding3Client() {
 								{days}
 							</span>
 							<span className={`${styles.txt} ${styles.animate}`}>
-								{helper(days, t("days.1"), t("days.2"), t("days.5"))}
+								{helper(days, "день", "дні", "днів")}
 							</span>
 						</div>
 						<div className="animated-element">
@@ -620,7 +620,7 @@ export default function Wedding3Client() {
 								{hours}
 							</span>
 							<span className={`${styles.txt} ${styles.animate}`}>
-								{helper(hours, t("hours.1"), t("hours.2"), t("hours.5"))}
+								{helper(hours, "година", "години", "годин")}
 							</span>
 						</div>
 						<div>
@@ -635,12 +635,7 @@ export default function Wedding3Client() {
 								{minutes}
 							</span>
 							<span className={`${styles.txt} ${styles.animate}`}>
-								{helper(
-									minutes,
-									t("minutes.1"),
-									t("minutes.2"),
-									t("minutes.5"),
-								)}
+								{helper(minutes, "хвилина", "хвилини", "хвилин")}
 							</span>
 						</div>
 						<div className="animated-element">
@@ -655,12 +650,7 @@ export default function Wedding3Client() {
 								{seconds}
 							</span>
 							<span className={`${styles.txt} ${styles.animate}`}>
-								{helper(
-									seconds,
-									t("seconds.1"),
-									t("seconds.2"),
-									t("seconds.5"),
-								)}
+								{helper(seconds, "секунда", "секунди", "секунд")}
 							</span>
 						</div>
 					</div>
@@ -697,7 +687,7 @@ export default function Wedding3Client() {
 						alt=""
 					/>
 					<p className={`${styles.txt} ${styles.animate}`}>
-						{t("text3")}
+						Чекаємо на вас з нетерепінням і любов'ю
 						<br />
 						{/* <span style={{ fontSize: "2rem" }}>{t("text4")}</span> */}
 						<span style={{ fontSize: "2rem" }}>

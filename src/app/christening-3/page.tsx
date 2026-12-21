@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import invitations from "@/data/invitations/christening-3.json";
-import { notFound, useParams } from "next/navigation";
-import ParallaxImage from "@/components/ParallaxImage/ParallaxImage";
+import templates from "@/data/templates.json";
 import classNames from "classnames";
-import "../../christening-2/ChristeningTwo.scss";
-import styles from "../Christening3.module.scss";
+import ParallaxImage from "@/components/ParallaxImage/ParallaxImage";
+import styles from "./Christening3.module.scss";
 
 const helper = (
 	time: number,
@@ -32,6 +30,8 @@ const helper = (
 	return five;
 };
 
+const template = templates.find((t) => t.id === "christening-3")!;
+
 // TODO: learn this
 const getMonthName = (date: Date) => {
 	const nominative = date.toLocaleDateString("uk-UA", { month: "long" });
@@ -43,16 +43,9 @@ const getMonthName = (date: Date) => {
 	return { nominative, genitive };
 };
 
-export default function Christening3Client() {
-	const params = useParams();
-
-	const invitation = invitations.find((i) => i.id === params.id);
-
-	if (!invitation) {
-		return notFound();
-	}
-
-	const fakeDate = new Date(invitation.time);
+export default function Christening3Template() {
+	const fakeDate = new Date();
+	fakeDate.setDate(fakeDate.getDate() + 3);
 
 	// TODO:
 	const targetDate: any = new Date(fakeDate);
@@ -141,10 +134,10 @@ export default function Christening3Client() {
 	const [previewHidden, setPreviewHidden] = useState(false);
 
 	const handleLoading = () => {
-		document.documentElement.style.overflow = "";
-
 		setPreviewHidden(true);
-		setTimeout(() => {}, 2000);
+		setTimeout(() => {
+			document.documentElement.style.overflow = "";
+		}, 2000);
 	};
 
 	useEffect(() => {
@@ -189,7 +182,7 @@ export default function Christening3Client() {
 							padding: "0 20px",
 						}}
 					>
-						Таїнство хрещення {invitation.genitiveName}
+						Таїнство хрещення {template.genitiveName}
 					</p>
 					<img src="/christening-3/03.png" width={300} alt="" />
 				</section>
@@ -270,7 +263,7 @@ export default function Christening3Client() {
 						Адреси святкування
 					</p>
 					<div className={styles.addresses}>
-						{invitation.addresses.map((address, index) => {
+						{template.addresses.map((address, index) => {
 							return (
 								<div key={index} className={styles.address}>
 									<p
@@ -352,7 +345,7 @@ export default function Christening3Client() {
 					<p className={`${styles.txt} animated-element1`}>
 						З нетерпінням чекаю на зустріч!
 						<br />
-						Ваш {invitation.nominativeName}!
+						Ваш {template.nominativeName}!
 					</p>
 				</section>
 			</main>

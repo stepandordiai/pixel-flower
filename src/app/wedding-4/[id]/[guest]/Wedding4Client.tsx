@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import invitations from "@/data/invitations/wedding-4.json";
 import { notFound, useParams } from "next/navigation";
 import classNames from "classnames";
@@ -8,7 +7,6 @@ import { CSSProperties, useEffect, useState, useRef } from "react";
 import { Ephesis, Comfortaa, Great_Vibes } from "next/font/google";
 
 import HandIcon from "@/components/icons/HandIcon";
-import { useLocale } from "next-intl";
 import styles from "./../../styles.module.scss";
 
 const cormorantInfant = Comfortaa({
@@ -81,7 +79,7 @@ function helper(time: number, one: string, two: string, five: string): string {
 
 export default function Wedding4Client() {
 	const params = useParams();
-	const locale = useLocale();
+	// const locale = useLocale();
 
 	const invitation = invitations.find((i) => i.id === params.id)!;
 
@@ -95,13 +93,10 @@ export default function Wedding4Client() {
 
 	// TODO: learn this
 	const getMonthName = (date: Date) => {
-		const nominative = date.toLocaleDateString(
-			`${locale === "uk" ? "uk-UA" : "cs-CZ"}`,
-			{ month: "long" },
-		);
+		const nominative = date.toLocaleDateString("uk-UA", { month: "long" });
 
 		const genitive = date
-			.toLocaleDateString(`${locale === "uk" ? "uk-UA" : "cs-CZ"}`, {
+			.toLocaleDateString("uk-UA", {
 				day: "numeric",
 				month: "long",
 			})

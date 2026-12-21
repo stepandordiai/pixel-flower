@@ -1,49 +1,43 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import templates from "@/data/templates.json";
 import { useState } from "react";
 import classNames from "classnames";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon";
-import { Link } from "@/i18n/navigation";
 import styles from "./Templates.module.scss";
 import Header from "@/components/layout/Header/Header";
+import Link from "next/link";
 
 const uniqueTemplateTypes = [
 	...new Set(templates.map((template) => template.type)),
 ];
 
 export default function TemplatesClient() {
-	const t = useTranslations();
-
-	const [type, setType] = useState(t("templates.all"));
+	const [type, setType] = useState("Всі");
 
 	const filteredTemplates = templates.filter((template) => {
-		if (type === t("templates.all")) return true;
-		return t(template.type) === type;
+		if (type === "Всі") return true;
+		return template.type === type;
 	});
 
 	return (
 		<>
 			<Header />
 			<main className={styles.templates} id="templates">
-				<h2 className={styles["templates__title"]}>{t("templatesTitle")}</h2>
+				<h1 className={styles["templates__title"]}>Шаблони запрошень</h1>
 				<div className={styles["filter-container"]}>
-					<p style={{ fontWeight: 500 }}>
-						{t("templates.chooseTheInvitationType")}
-					</p>
+					<p style={{ fontWeight: 500 }}>Виберіть тип запрошення</p>
 					<div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
 						{["templates.all", ...uniqueTemplateTypes].map((templateType) => {
 							return (
 								<button
 									key={templateType}
-									onClick={() => setType(t(templateType))}
+									onClick={() => setType(templateType)}
 									className={classNames(styles["templates__btn"], {
-										[styles["templates__btn--active"]]:
-											t(templateType) === type,
+										[styles["templates__btn--active"]]: templateType === type,
 									})}
 								>
-									{t(templateType)}
+									{templateType}
 								</button>
 							);
 						})}
@@ -62,15 +56,9 @@ export default function TemplatesClient() {
 									padding: 25,
 								}}
 							>
-								{template.ss ? (
-									<img key={index} src={template.ss} alt="" />
-								) : (
-									<span style={{ fontSize: "1.5rem" }}>
-										{t("templates.comingSoon")}
-									</span>
-								)}
+								<img key={index} src={template.ss} alt="" />
 								<div className={styles["template__link"]}>
-									<span>{t("templates.viewTheTemplate")}</span>
+									<span>Дивитись шаблон</span>
 									<span className={styles["template__link-img-container"]}>
 										<span
 											className={styles["template__link-img-container-inner"]}
@@ -90,7 +78,7 @@ export default function TemplatesClient() {
 								}}
 							>
 								<p style={{ fontSize: "18px", fontWeight: 500 }}>
-									{t(template.type)}
+									{template.type}
 								</p>
 							</div>
 						</div>

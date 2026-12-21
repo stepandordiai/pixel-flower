@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import "./Footer.scss";
 
 const scrollToTop = () => {
@@ -10,8 +9,6 @@ const scrollToTop = () => {
 };
 
 const Footer = () => {
-	const t = useTranslations();
-
 	return (
 		<footer className="footer">
 			<Link className="footer__logo" href="/">
@@ -24,7 +21,7 @@ const Footer = () => {
 				<span>pixel flower</span>
 			</Link>
 			<button onClick={scrollToTop} className="footer__btn">
-				<span>{t("scrollToTop")}</span>
+				<span>Повернутись на початок</span>
 				<div className="footer__btn-icon-wrapper">
 					<div className="footer__btn-icon-wrapper-inner">
 						{[...Array(2)].map((_, i) => {

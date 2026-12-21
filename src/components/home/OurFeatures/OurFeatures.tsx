@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import styles from "./OurFeatures.module.scss";
 import PauseIcon from "@/components/icons/PauseIcon";
 import PlayIcon from "@/components/icons/PlayIcon";
-import Lng from "../../common/Lng/Lng";
 
 const ourFeatures = [
 	{
@@ -45,7 +44,6 @@ const ourFeatures = [
 	{
 		title: "Підтримка кількох мов",
 		desc: "Зручно для гостей з різних країн",
-		lng: true,
 	},
 ];
 
@@ -108,15 +106,6 @@ const OurFeatures = () => {
 										</button>
 										<audio ref={audioRef} src={card.music}></audio>
 									</>
-								)}
-								{card.lng && (
-									<Lng
-										styles={{
-											position: "absolute",
-											right: "12.5px",
-											bottom: "12.5px",
-										}}
-									/>
 								)}
 							</div>
 						</div>

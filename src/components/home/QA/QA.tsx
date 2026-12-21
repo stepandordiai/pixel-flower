@@ -1,49 +1,53 @@
-import { getTranslations } from "next-intl/server";
 import styles from "./QA.module.scss";
 
 const questionsAnswersData = [
 	{
-		question: "questionsAndAnswers.question1",
-		answer: "questionsAndAnswers.answer1",
+		question: "Скільки часу займає розробка сайту",
+		answer:
+			"Термін створення залежить від обраного пакета: для Bronze та Silver - 1-3 робочі дні, тоді як розробка пакета Gold з індивідуальним дизайном займає приблизно 5–10 робочих днів.",
 	},
 	{
-		question: "questionsAndAnswers.question2",
-		answer: "questionsAndAnswers.answer2",
+		question: "Потрібно внести зміни після готовності сайту",
+		answer:
+			"Без проблем - ми легко та швидко оновимо інформацію без додаткової оплати.",
 	},
 	{
-		question: "questionsAndAnswers.question3",
-		answer: "questionsAndAnswers.answer3",
+		question:
+			"Чи можу я переглядати запрошення на іншому пристрої, окрім телефону",
+		answer:
+			"Так! Наші сайти-запрошення зручно відкриваються на будь-якому пристрої - смартфоні, планшеті чи комп’ютері.",
 	},
 	{
-		question: "questionsAndAnswers.question4",
-		answer: "questionsAndAnswers.answer4",
+		question: "Що робити, якщо потрібно скасувати подію",
+		answer:
+			"У разі скасування замовлення під час розробки оплачується 25% вартості обраного пакета, а якщо сайт уже готовий - сплачується повна сума пакета.",
 	},
 	{
-		question: "questionsAndAnswers.question5",
-		answer: "questionsAndAnswers.answer5",
+		question: "Чи залишиться сайт-запрошення в мене після події",
+		answer:
+			"Якщо ви обрали пакет Gold, сайт-запрошення буде доступний необмежений час, доки оплачується домен, а для інших пакетів доступ зберігається, але з часом робота сайту може бути припинена.",
 	},
 	{
-		question: "questionsAndAnswers.question6",
-		answer: "questionsAndAnswers.answer6",
+		question: "Для яких подій ви створюєте запрошення",
+		answer:
+			"Ми створюємо цифрові запрошення для подій будь-якого формату: від вишуканих весіль, ювілеїв та хрестин до корпоративних заходів, дитячих свят і тематичних вечірок, адаптуючи дизайн під унікальну концепцію вашого свята.",
 	},
 ];
 
 const QA = async () => {
-	const t = await getTranslations();
-
 	return (
 		<div className={styles.section} id="qa">
-			<h2 className={styles["qa__title"]}>{t("questionsAndAnswersTitle")}</h2>
+			<h2 className={styles["qa__title"]}>Питання та Відповіді</h2>
 			<div className={styles["qa-grid"]}>
 				{questionsAnswersData.map(({ question, answer }, i) => {
 					return (
 						<div key={i} className={styles["qa-item"]}>
 							<p className={styles["qa-item__title"]}>
-								{t(question)}
+								{question}
 								<span>?</span>
 							</p>
 							<div className={styles["qa-item__desc"]}>
-								<p>{t(answer)}</p>
+								<p>{answer}</p>
 							</div>
 						</div>
 					);

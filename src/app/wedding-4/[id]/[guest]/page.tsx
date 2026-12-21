@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { routing } from "@/i18n/routing";
 import invitations from "@/data/invitations/wedding-4.json";
 import Wedding4Client from "./Wedding4Client";
 
@@ -32,10 +31,10 @@ export async function generateMetadata({
 					height: 630,
 				},
 			],
-			url:
-				locale === routing.defaultLocale
-					? `/wedding-4/${invitation.id}/${guest}`
-					: `/${locale}/wedding-4/${invitation.id}/${guest}`,
+			// url:
+			// 	locale === routing.defaultLocale
+			// 		? `/wedding-4/${invitation.id}/${guest}`
+			// 		: `/${locale}/wedding-4/${invitation.id}/${guest}`,
 			type: "website",
 		},
 	};

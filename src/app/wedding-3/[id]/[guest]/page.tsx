@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { routing } from "@/i18n/routing";
 import invitations from "@/data/invitations/wedding-3.json";
 import Wedding3Client from "./Wedding3Client";
 
@@ -25,10 +24,10 @@ export async function generateMetadata({
 		openGraph: {
 			title: `Запрошення на весілля`,
 			images: invitation.ogImg,
-			url:
-				locale === routing.defaultLocale
-					? `/wedding-3/${invitation.id}/${guest}`
-					: `/${locale}/wedding-3/${invitation.id}/${guest}`,
+			// url:
+			// 	locale === routing.defaultLocale
+			// 		? `/wedding-3/${invitation.id}/${guest}`
+			// 		: `/${locale}/wedding-3/${invitation.id}/${guest}`,
 			type: "website",
 		},
 	};

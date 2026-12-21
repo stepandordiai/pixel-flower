@@ -1,32 +1,29 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import styles from "./HowItWorks.module.scss";
 
 const howItWorksData = [
 	{
-		heading: "howItWorks.cardHeading1",
-		desc: "howItWorks.cardDesc1",
+		heading: "🎨 Оберіть шаблон",
+		desc: "Обираєте дизайн, який підходить до стилю вашої події — весілля, день народження чи хрестини.",
 	},
 	{
-		heading: "howItWorks.cardHeading2",
-		desc: "howItWorks.cardDesc2",
+		heading: "✍️ Передайте деталі",
+		desc: "Надсилаєте дату, місце, імена та іншу інформацію — ми все оформляємо за вас.",
 	},
 	{
-		heading: "howItWorks.cardHeading3",
-		desc: "howItWorks.cardDesc3",
+		heading: "🔗 Отримайте готове посилання",
+		desc: "Міні-сайт відкривається з телефону, має таймер, карту та всю потрібну інформацію для гостей.",
 	},
 	{
-		heading: "howItWorks.cardHeading4",
-		desc: "howItWorks.cardDesc4",
+		heading: "📤 Надішліть гостям",
+		desc: "Просто діліться посиланням у месенджерах або соцмережах.",
 	},
 ];
 
 const HowItWorks = () => {
-	const t = useTranslations();
-
 	const cardsRef = useRef<(HTMLElement | null)[]>([]);
 	const [isCardInView, setIsCardInView] = useState(() =>
 		new Array(howItWorksData.length).fill(false),
@@ -61,9 +58,11 @@ const HowItWorks = () => {
 	return (
 		<section className={styles.section}>
 			<h2 className={styles["how-it-works__title"]} id="how-it-works">
-				{t("howItWorks.heading")}
+				Як це працює
 			</h2>
-			<p className={styles["how-it-works__desc"]}>{t("howItWorks.desc")}</p>
+			<p className={styles["how-it-works__desc"]}>
+				Всього кілька кроків — і ваше запрошення готове
+			</p>
 			<div className={styles["how-it-works-container"]}>
 				{howItWorksData.map(({ heading, desc }, i) => {
 					return (
@@ -79,17 +78,17 @@ const HowItWorks = () => {
 							<h3
 								style={{ fontSize: "18px", fontWeight: 500, marginBottom: 10 }}
 							>
-								{t(heading)}
+								{heading}
 							</h3>
-							<p>{t(desc)}</p>
+							<p>{desc}</p>
 						</div>
 					);
 				})}
 			</div>
 			<div style={{ marginBottom: 10 }}>
-				<p>{t("howItWorks.txt1")}</p>
-				<p>{t("howItWorks.txt2")}</p>
-				<p>{t("howItWorks.txt3")}</p>
+				<p>✔️ Готово за 1–2 дні</p>
+				<p>✔️ Працює на будь-якому телефоні</p>
+				<p>✔️ Нічого не потрібно встановлювати</p>
 			</div>
 		</section>
 	);

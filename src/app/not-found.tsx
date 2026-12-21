@@ -1,16 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-
 export default function NotFound() {
-	const t = useTranslations();
-
 	return (
 		<div className="not-found">
 			<span className="not-found__title">404</span>
-			<span>{t("pageNotFound")}</span>
+			<span>Сторінку не знайдено</span>
 			<a className="not-found__link" href="/">
-				<span>{t("backToHome")}</span>
+				<span>Повернутись на головну</span>
 				<span className="not-found__link-img-container">
 					<span className="not-found__link-img-container-inner">
 						{[...Array(2)].map((_, i) => {

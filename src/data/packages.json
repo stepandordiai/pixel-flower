@@ -1,62 +1,62 @@
 [
 	{
-		"name": "packagesAndPricing.title1",
-		"price": "packagesAndPricing.bronzePrice",
+		"name": "Пакет \"Bronze\"",
+		"price": "499 ₴",
 		"options": [
 			{
-				"name": "packagesAndPricing.option1",
+				"name": "Ваші імена та дата святкування",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option2",
+				"name": "Фотографії",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option3",
+				"name": "Таймінг дня",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option4",
+				"name": "Адреса святкування в запрошенні",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option5",
+				"name": "Дрес-код",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option6",
+				"name": "Таймер зворотнього відліку",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option7",
+				"name": "Фонова музика",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option8",
+				"name": "Анімований вступ",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option9",
+				"name": "Анімаційні ефекти",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option10",
+				"name": "Додаткові розділи за бажанням",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option11",
+				"name": "Підтримка до дня весілля",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option12",
+				"name": "Індивідуальний дизайн та розробка",
 				"isIncluded": true
 			},
 			{
-				"name": "packagesAndPricing.option13",
+				"name": "Підтримка кількох мов",
 				"isIncluded": false
 			},
 			{
-				"name": "packagesAndPricing.option14",
+				"name": "Власний домен",
 				"isIncluded": false
 			}
 		]
